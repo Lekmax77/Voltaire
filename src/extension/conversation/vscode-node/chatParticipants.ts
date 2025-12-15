@@ -130,7 +130,7 @@ class ChatAgents implements IDisposable {
 	}
 
 	private registerTerminalPanelAgent(): IDisposable {
-		const terminalPanelAgent = this.createAgent(terminalAgentName, Intent.Terminal, { id: 'github.copilot.terminalPanel' });
+		const terminalPanelAgent = this.createAgent(terminalAgentName, Intent.Terminal, { id: 'voltaire.terminalPanel' });
 
 		terminalPanelAgent.iconPath = new vscode.ThemeIcon('terminal');
 
@@ -203,19 +203,19 @@ class ChatAgents implements IDisposable {
 
 		defaultAgent.helpTextPrefix = vscode.l10n.t('You can ask me general programming questions, or chat with the following participants which have specialized expertise and can perform actions:');
 		const helpPostfix = vscode.l10n.t({
-			message: `To have a great conversation, ask me questions as if I was a real programmer:
+			message: `Pour une conversation optimale, posez vos questions comme si vous parliez à un vrai développeur :
 
-* **Show me the code** you want to talk about by having the files open and selecting the most important lines.
-* **Make refinements** by asking me follow-up questions, adding clarifications, providing errors, etc.
-* **Review my suggested code** and tell me about issues or improvements, so I can iterate on it.
+* **Montrez-moi le code** dont vous voulez parler en ayant les fichiers ouverts et en sélectionnant les lignes importantes.
+* **Affinez vos demandes** en posant des questions de suivi, en ajoutant des clarifications, en fournissant des erreurs, etc.
+* **Examinez mon code suggéré** et parlez-moi des problèmes ou améliorations, pour que je puisse l'itérer.
 
-You can also ask me questions about your editor selection by [starting an inline chat session](command:inlineChat.start).
+Vous pouvez aussi me poser des questions sur votre sélection dans l'éditeur en [démarrant une session de chat en ligne](command:inlineChat.start).
 
-Learn more about [GitHub Copilot](https://docs.github.com/copilot/using-github-copilot/getting-started-with-github-copilot?tool=vscode&utm_source=editor&utm_medium=chat-panel&utm_campaign=2024q3-em-MSFT-getstarted) in [Visual Studio Code](https://code.visualstudio.com/docs/copilot/overview). Or explore the [Copilot walkthrough](command:github.copilot.open.walkthrough).`,
+**VoltAIre** - Assistant IA confidential et multi-provider pour VS Code. Développé par **Lekmax Industries** | [malek-gatoufi.fr](https://malek-gatoufi.fr)`,
 			comment: `{Locked='](command:inlineChat.start)'}`
 		});
 		const markdownString = new vscode.MarkdownString(helpPostfix);
-		markdownString.isTrusted = { enabledCommands: ['inlineChat.start', 'github.copilot.open.walkthrough'] };
+		markdownString.isTrusted = { enabledCommands: ['inlineChat.start'] };
 		defaultAgent.helpTextPostfix = markdownString;
 
 		defaultAgent.additionalWelcomeMessage = this.additionalWelcomeMessage;

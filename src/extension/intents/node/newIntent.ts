@@ -46,9 +46,9 @@ export interface INewWorkspacePreviewContentManager {
 	getFileTree(responseId: string): ChatResponseFileTreePart | undefined;
 }
 
-export const CreateProjectCommand = 'github.copilot.createProject';
-export const CreateFileCommand = 'github.copilot.createFile';
-export const OpenFileCommand = 'github.copilot.openFile';
+export const CreateProjectCommand = 'voltaire.createProject';
+export const CreateFileCommand = 'voltaire.createFile';
+export const OpenFileCommand = 'voltaire.openFile';
 
 export class NewWorkspacePreviewContentManagerImpl implements INewWorkspacePreviewContentManager {
 	declare readonly _serviceBrand: undefined;

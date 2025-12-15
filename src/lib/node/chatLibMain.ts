@@ -54,6 +54,10 @@ import { LlmNESTelemetryBuilder, NextEditProviderTelemetryBuilder, TelemetrySend
 import { INextEditResult } from '../../extension/inlineEdits/node/nextEditResult';
 import { ChatMLFetcherImpl } from '../../extension/prompt/node/chatMLFetcher';
 import { XtabProvider } from '../../extension/xtab/node/xtabProvider';
+// VoltAIre: Import VoltAIre services
+import { VoltaireAuthService } from '../../voltaire/auth/voltaireAuthService';
+import { VoltaireChatMLFetcher } from '../../voltaire/chat/chatMLFetcher';
+import { VoltaireNullTelemetryService } from '../../voltaire/telemetry/nullTelemetryService';
 import { IAuthenticationService } from '../../platform/authentication/common/authentication';
 import { ICopilotTokenManager } from '../../platform/authentication/common/copilotTokenManager';
 import { CopilotTokenStore, ICopilotTokenStore } from '../../platform/authentication/common/copilotTokenStore';
@@ -356,10 +360,18 @@ function setupServices(options: INESProviderOptions) {
 	builder.define(ICopilotTokenStore, new SyncDescriptor(CopilotTokenStore));
 	builder.define(IEnvService, new SyncDescriptor(NullEnvService));
 	builder.define(IFetcherService, new SyncDescriptor(SingleFetcherService, [fetcher]));
-	builder.define(ITelemetryService, new SyncDescriptor(SimpleTelemetryService, [telemetrySender]));
-	builder.define(IAuthenticationService, new SyncDescriptor(StaticGitHubAuthenticationService, [createStaticGitHubTokenProvider()]));
+
+	// VoltAIre: Use Null Telemetry Service (zero tracking)
+	builder.define(ITelemetryService, new SyncDescriptor(VoltaireNullTelemetryService));
+
+	// VoltAIre: Use config-based auth instead of GitHub OAuth
+	builder.define(IAuthenticationService, new SyncDescriptor(VoltaireAuthService));
+
 	builder.define(ICopilotTokenManager, copilotTokenManager);
-	builder.define(IChatMLFetcher, new SyncDescriptor(ChatMLFetcherImpl));
+
+	// VoltAIre: Use provider-based fetcher (vLLM/Claude)
+	builder.define(IChatMLFetcher, new SyncDescriptor(VoltaireChatMLFetcher));
+
 	builder.define(IChatQuotaService, new SyncDescriptor(ChatQuotaService));
 	builder.define(IInteractionService, new SyncDescriptor(InteractionService));
 	builder.define(IRequestLogger, new SyncDescriptor(NullRequestLogger));

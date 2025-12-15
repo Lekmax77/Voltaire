@@ -210,7 +210,7 @@ function getRateLimitMessage(fetchResult: ChatFetchError, fallbackModel: IChatEn
 	if (fetchResult?.capiError?.code && fetchResult?.capiError?.message) {
 		return l10n.t({
 			message: 'Sorry, you have been rate-limited. Please wait {0} before trying again. [Learn More]({1})\n\nServer Error: {2}\nError Code: {3}',
-			args: [retryAfterString, 'https://aka.ms/github-copilot-rate-limit-error', fetchResult.capiError.message, fetchResult.capiError.code],
+			args: [retryAfterString, 'VoltAIre', fetchResult.capiError.message, fetchResult.capiError.code],
 			comment: [`{Locked=']({'}`]
 		});
 	}
@@ -218,14 +218,14 @@ function getRateLimitMessage(fetchResult: ChatFetchError, fallbackModel: IChatEn
 	if (!globalTPSRateLimit) {
 		return l10n.t({
 			message: 'Sorry, you have exhausted this model\'s rate limit. Please wait {0} before trying again, or switch to {1}. [Learn More]({2})',
-			args: [retryAfterString, fallbackModel.name, 'https://aka.ms/github-copilot-rate-limit-error'],
+			args: [retryAfterString, fallbackModel.name, 'VoltAIre'],
 			comment: [`{Locked=']({'}`]
 		});
 	}
 
 	return l10n.t({
 		message: 'Sorry, your request was rate-limited. Please wait {0} before trying again. [Learn More]({1})',
-		args: [retryAfterString, 'https://aka.ms/github-copilot-rate-limit-error'],
+		args: [retryAfterString, 'VoltAIre'],
 		comment: [`{Locked=']({'}`]
 	});
 }

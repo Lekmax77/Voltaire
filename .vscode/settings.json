@@ -1,4 +1,8 @@
 {
+	"voltaire.provider": "claude",
+	"voltaire.claude.apiKey": "",
+	"voltaire.claude.model": "claude-opus-4-5-20251101",
+	"voltaire.securityMode": "standard",
 	"files.trimTrailingWhitespace": true,
 	"[typescript]": {
 		"editor.insertSpaces": false,

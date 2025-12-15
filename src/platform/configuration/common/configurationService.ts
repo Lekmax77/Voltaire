@@ -23,7 +23,7 @@ import { AlternativeNotebookFormat } from '../../notebook/common/alternativeCont
 import { IExperimentationService } from '../../telemetry/common/nullExperimentationService';
 import { IValidator, vBoolean, vString } from './validator';
 
-export const CopilotConfigPrefix = 'github.copilot';
+export const CopilotConfigPrefix = 'voltaire';
 
 export const IConfigurationService = createServiceIdentifier<IConfigurationService>('IConfigurationService');
 
@@ -359,13 +359,13 @@ export namespace ConfigValueValidators {
 
 export interface BaseConfig<T> {
 	/**
-	 * Key as it appears in settings.json minus the "github.copilot." prefix.
+	 * Key as it appears in settings.json minus the "voltaire." prefix.
 	 * e.g. "advanced.debug.overrideProxyUrl"
 	 */
 	readonly id: string;
 
 	/**
-	 * The old key as it appears in settings.json minus the "github.copilot." prefix.
+	 * The old key as it appears in settings.json minus the "voltaire." prefix.
 	 */
 	readonly oldId?: string;
 
@@ -375,18 +375,18 @@ export interface BaseConfig<T> {
 	readonly isPublic: boolean;
 
 	/**
-	 * The fully qualified id, e.g. "github.copilot.advanced.debug.overrideProxyUrl".
+	 * The fully qualified id, e.g. "voltaire.advanced.debug.overrideProxyUrl".
 	 * Use this with `affectsConfiguration` from the ConfigurationChangeEvent
 	 */
 	readonly fullyQualifiedId: string;
 
 	/**
-	 * The fully qualified old id, e.g. "github.copilot.advanced.debug.overrideProxyUrl".
+	 * The fully qualified old id, e.g. "voltaire.advanced.debug.overrideProxyUrl".
 	 */
 	readonly fullyQualifiedOldId?: string | undefined;
 
 	/**
-	 * The `X` in `github.copilot.advanced.X` settings.
+	 * The `X` in `voltaire.advanced.X` settings.
 	 */
 	readonly advancedSubKey: string | undefined;
 
@@ -473,7 +473,7 @@ function toBaseConfig<T>(key: string, defaultValue: ConfigDefaultValue<T>, optio
 
 class ConfigRegistry {
 	/**
-	 * A map of all registered configs, keyed by their full id, eg `github.copilot.advanced.debug.overrideProxyUrl`.
+	 * A map of all registered configs, keyed by their full id, eg `voltaire.advanced.debug.overrideProxyUrl`.
 	 */
 	public readonly configs: Map<string, Config<any> | ExperimentBasedConfig<any>> = new Map();
 

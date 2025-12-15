@@ -8,6 +8,8 @@ import { resolve } from '../../../util/vs/base/common/path';
 import { baseActivate } from '../vscode/extension';
 import { vscodeNodeContributions } from './contributions';
 import { registerServices } from './services';
+// VoltAIre: Initialize VoltAIre system
+import { initializeVoltaire } from '../../../voltaire/init/initializer';
 
 // ###############################################################################################
 // ###                                                                                         ###
@@ -33,6 +35,15 @@ function configureDevPackages() {
 //#endregion
 
 export function activate(context: ExtensionContext, forceActivation?: boolean) {
+	// VoltAIre: Initialize VoltAIre system first
+	try {
+		const voltaire = initializeVoltaire(context);
+		context.subscriptions.push(voltaire);
+		console.log('[VoltAIre] Initialized successfully');
+	} catch (error) {
+		console.error('[VoltAIre] Initialization error:', error);
+	}
+
 	return baseActivate({
 		context,
 		registerServices,

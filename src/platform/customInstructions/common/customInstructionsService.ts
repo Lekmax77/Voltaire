@@ -79,7 +79,7 @@ const INSTRUCTIONS_LOCATION_KEY = 'chat.instructionsFilesLocations';
 const SKILL_FOLDER = '.claude/skills';
 const USE_CLAUDE_SKILLS_SETTING = 'chat.useClaudeSkills';
 
-const COPILOT_INSTRUCTIONS_PATH = '.github/copilot-instructions.md';
+const COPILOT_INSTRUCTIONS_PATH = '.voltaire/instructions.md';
 
 
 export class CustomInstructionsService extends Disposable implements ICustomInstructionsService {
